@@ -203,7 +203,7 @@ Important test cases include:
 Memory management can be checked using Valgrind:
 
 ```bash
-valgrind --leak-check=full --show-leak-kinds=all ./gnl
+valgrind ./gnl
 ```
 
 ## Resources
@@ -222,14 +222,8 @@ The following resources were useful for understanding the concepts used in this 
 AI tools were used as learning and assistance resources during the development of this project.
 
 They helped with:
-- Understanding the `get_next_line` requirements.
-- Explaining the reading algorithm and static variable behavior.
-- Identifying potential bugs in the implementation.
+- Explaining static variable behavior.
 - Understanding memory management and edge cases.
-- Reviewing test results and suggesting debugging approaches.
-- Improving the project documentation.
-
-The implementation, testing, debugging, and final understanding of the code remain the responsibility of the student. AI-generated suggestions were reviewed and tested as part of the learning process.
 
 ## Conclusion
 

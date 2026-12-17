@@ -6,7 +6,7 @@
 /*   By: hamkaddo <hamkaddo@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 18:55:38 by hamkaddo          #+#    #+#             */
-/*   Updated: 2026/12/15 16:19:18 by hamkaddo         ###   ########.fr       */
+/*   Updated: 2026/12/17 13:33:35 by hamkaddo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,20 +60,20 @@ static char	*extract_line(char **left_over)
 	if (!line)
 		return (free_left_over_set_null(left_over));
 	tmp = update_left_over(*left_over);
-	if (!tmp)
+	if (tmp)
 	{
-		free(line);
-		return (free_left_over_set_null(left_over));
-	}
-	free(*left_over);
-	*left_over = NULL;
-	if (!*tmp)
-	{
-		free(tmp);
+		free(*left_over);
+		*left_over = tmp;
 		return (line);
 	}
-	*left_over = tmp;
-	return (line);
+	if (ft_strlen(*left_over) == ft_strlen(line))
+	{
+		free(*left_over);
+		*left_over = NULL;
+		return (line);
+	}
+	free(line);
+	return (free_left_over_set_null(left_over));
 }
 
 char	*get_next_line(int fd)
